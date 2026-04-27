@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#2e7d32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Вход в админ-панель | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Стили для страницы входа */
+        .login-page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1b5e20 0%, #4caf50 50%, #81c784 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .login-page-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+        }
+        
+        .login-page-wrapper::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Левая часть - форма входа */
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        
+        .login-header .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .login-header .logo-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .login-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+        
+        .login-header p {
+            color: #546e7a;
+            font-size: 0.95rem;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2e3e2e;
+            font-size: 0.9rem;
+        }
+        
+        .login-form .input-wrapper {
+            position: relative;
+        }
+        
+        .login-form .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9e9e9e;
+            font-size: 1.1rem;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .login-form input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.15);
+        }
+        
+        .login-form input::placeholder {
+            color: #bdbdbd;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #4caf50;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .checkbox-wrapper span {
+            color: #546e7a;
+            font-size: 0.9rem;
+        }
+        
+        .forgot-link {
+            color: #4caf50;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .forgot-link:hover {
+            color: #2e7d32;
+            text-decoration: underline;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(46, 125, 50, 0.4);
+        }
+        
+        .btn-login:active {
+            transform: translateY(0);
+        }
+        
+        .back-link {
+            text-align: center;
+        }
+        
+        .back-link a {
+            color: #546e7a;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link a:hover {
+            color: #2e7d32;
+        }
+        
+        .login-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .login-message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+        
+        .login-message.error {
+            background: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+        
+        /* Правая часть - возможности */
+        .features-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .features-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .features-subtitle {
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        
+        .feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 24px 20px;
+            border-radius: 20px;
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        
+        .feature-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .feature-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .feature-item p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        
+        .demo-note {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            text-align: center;
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .demo-note p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .demo-note .demo-credentials {
+            margin-top: 12px;
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        /* Адаптив */
+        @media (max-width: 900px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            
+            .features-card {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 32px 24px;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .login-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-page-wrapper">
+        <div class="login-container">
+            <!-- Левая часть - форма входа -->
+            <div class="login-card fade-up">
+                <div class="login-header">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h2>Панель администратора</h2>
+                    <p>Войдите в систему для управления контентом сайта</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Имя пользователя</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" placeholder="Введите имя пользователя" required autocomplete="username">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Введите пароль" required autocomplete="current-password">
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Запомнить меня</span>
+                        </label>
+                        <a href="#" class="forgot-link" id="forgotPassword">Забыли пароль?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
+                        Войти
+                    </button>
+                    
+                    <div class="back-link">
+                        <a href="index.html">
+                            <i class="fas fa-arrow-left"></i>
+                            Вернуться на сайт
+                        </a>
+                    </div>
+                    
+                    <div id="loginMessage" class="login-message"></div>
+                </form>
+            </div>
+            
+            <!-- Правая часть - возможности -->
+            <div class="features-card fade-up delay-1">
+                <h3>Возможности панели администратора</h3>
+                <p class="features-subtitle">Полный контроль над контентом сайта</p>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h4>Управление новостями</h4>
+                        <p>Добавление, редактирование и удаление новостей</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <h4>Управление галереей</h4>
+                        <p>Загрузка и организация изображений</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Статистика посещений</h4>
+                        <p>Анализ посещаемости сайта и поведения пользователей</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Обратная связь</h4>
+                        <p>Просмотр и ответы на сообщения от посетителей</p>
+                    </div>
+                </div>
+                
+                <div class="demo-note">
+                    <p><i class="fas fa-info-circle"></i> Демо-доступ</p>
+                    <div class="demo-credentials">
+                        👤 admin &nbsp;&nbsp;|&nbsp;&nbsp; 🔒 admin123
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            const msgDiv = document.getElementById('loginMessage');
+            
+            // Проверка сохраненных данных
+            const savedUsername = localStorage.getItem('savedUsername');
+            if (savedUsername) {
+                document.getElementById('username').value = savedUsername;
+                document.getElementById('rememberMe').checked = true;
+            }
+            
+            // Обработка "Забыли пароль"
+            document.getElementById('forgotPassword').addEventListener('click', function(e) {
+                e.preventDefault();
+                msgDiv.textContent = 'Для восстановления пароля обратитесь к администратору системы.';
+                msgDiv.className = 'login-message error';
+                setTimeout(() => {
+                    msgDiv.className = 'login-message';
+                }, 4000);
+            });
+            
+            // Обработка входа
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                
+                // Проверка логина и пароля
+                if (username === 'admin' && password === 'admin123') {
+                    // Успешный вход
+                    localStorage.setItem('isAdminLoggedIn', 'true');
+                    
+                    if (rememberMe) {
+                        localStorage.setItem('savedUsername', username);
+                    } else {
+                        localStorage.removeItem('savedUsername');
+                    }
+                    
+                    msgDiv.textContent = '✅ Вход выполнен успешно! Перенаправление...';
+                    msgDiv.className = 'login-message success';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 1500);
+                } else {
+                    // Ошибка входа
+                    msgDiv.textContent = '❌ Неверное имя пользователя или пароль';
+                    msgDiv.className = 'login-message error';
+                    
+                    // Очистка пароля
+                    document.getElementById('password').value = '';
+                    
+                    setTimeout(() => {
+                        msgDiv.className = 'login-message';
+                    }, 3000);
+                }
+            });
+            
+            // Анимация при загрузке
+            setTimeout(() => {
+                document.querySelector('.login-card').classList.add('visible');
+                document.querySelector('.features-card').classList.add('visible');
+            }, 100);
+        });
+    </script>
+</body>
+</html>

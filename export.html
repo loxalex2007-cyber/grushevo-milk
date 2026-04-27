@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#2e7d32">
+    <title>Экспорт | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/accessibility.css" id="accessibility-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        .exp-hero { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 160px 0 80px; text-align: center; }
+        .exp-hero h1 { font-size: 3rem; color: #1b5e20; font-weight: 800; }
+        .exp-section { padding: 80px 0; }
+        .exp-section.bg-light { background: #f9faf9; }
+        .section-title { font-size: 2rem; color: #1b5e20; text-align: center; margin-bottom: 20px; }
+        .section-subtitle { text-align: center; color: #546e7a; margin-bottom: 50px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        
+        .exp-block { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 60px; }
+        .exp-block img { width: 100%; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .exp-block h3 { font-size: 1.6rem; color: #1b5e20; margin-bottom: 15px; }
+        .exp-block p { line-height: 1.8; color: #444; margin-bottom: 15px; }
+        
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 40px 0; }
+        .stat-card { background: white; border-radius: 20px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .stat-card i { font-size: 2.5rem; color: #4caf50; margin-bottom: 12px; }
+        .stat-card h3 { font-size: 1.8rem; color: #1b5e20; }
+        
+        .chart-box { background: white; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); max-width: 500px; margin: 0 auto; }
+        
+        .cities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .city-card { background: white; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .city-card:hover { transform: translateY(-5px); }
+        .city-card i { font-size: 2rem; color: #4caf50; margin-bottom: 10px; }
+        .city-card h4 { color: #1b5e20; margin-bottom: 5px; }
+        .city-card .tons { font-size: 1.8rem; font-weight: 700; color: #2e7d32; }
+        
+        .map-container { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        .map-label { text-align: center; padding: 15px; background: #2e7d32; color: white; font-weight: 500; }
+        
+        .logistics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .log-card { background: white; border-radius: 20px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .log-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; }
+        .log-card h4 { color: #1b5e20; margin-bottom: 10px; }
+        
+        .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .cert-card { background: white; border-radius: 20px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; }
+        .cert-card .cert-img-box { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; background: #f9faf9; border-radius: 16px; margin-bottom: 15px; overflow: hidden; }
+        .cert-card .cert-img-box img { max-width: 90%; max-height: 180px; object-fit: contain; }
+        .cert-card .cert-img-box .fallback-icon { font-size: 5rem; }
+        .cert-card h4 { color: #1b5e20; margin-bottom: 10px; }
+        
+        @media (max-width: 768px) {
+            .exp-block, .cities-grid, .logistics-grid, .cert-grid, .stats-row { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .exp-block, .cities-grid, .logistics-grid, .cert-grid, .stats-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header glass">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i><span>Грушево-МИЛК</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="dropdown"><a href="farm.html">О ферме <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="farm.html">О предприятии</a></li><li><a href="production.html">Производство</a></li><li><a href="export.html">Экспорт</a></li><li><a href="quality.html">Качество</a></li></ul></li>
+                    <li><a href="milk.html">Наше молоко</a></li><li><a href="news.html">Новости</a></li><li><a href="jobs.html">Вакансии</a></li>
+                    <li class="dropdown"><a href="partners.html">Партнеры <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="partners.html">Наши партнеры</a></li><li><a href="analytics.html">Аналитика</a></li></ul></li>
+                    <li><a href="contact.html">Контакты</a></li><li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+            <div class="header-controls"><a href="admin-login.html" class="icon-btn"><i class="fas fa-user-lock"></i></a><button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button><button id="accessibilityToggle" class="icon-btn"><i class="fas fa-eye"></i></button></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="exp-hero"><div class="container"><h1 class="fade-up">Экспорт молока</h1><p class="fade-up delay-1">Поставки высококачественной продукции по всей Беларуси</p></div></section>
+
+        <!-- МОЛОЧНАЯ ИНДУСТРИЯ -->
+        <section class="exp-section">
+            <div class="container">
+                <div class="exp-block fade-up">
+                    <img src="images/1.jpg" alt="Premium milk export">
+                    <div>
+                        <h3>Молочная индустрия Беларуси</h3>
+                        <p>Беларусь входит в пятерку ведущих стран-экспортеров молочной продукции в мире, а ферма Грушево является одним из лидеров отрасли.</p>
+                        <p>Молочная промышленность — одна из ключевых отраслей сельского хозяйства Беларуси. Благодаря благоприятным климатическим условиям, богатым пастбищам и многолетним традициям, белорусское молоко высоко ценится на международном рынке.</p>
+                    </div>
+                </div>
+                
+                <div class="stats-row">
+                    <div class="stat-card fade-up"><i class="fas fa-globe"></i><h3>Топ-5</h3><p>в мире среди экспортеров</p></div>
+                    <div class="stat-card fade-up delay-1"><i class="fas fa-chart-pie"></i><h3>60%</h3><p>продукции на экспорт</p></div>
+                    <div class="stat-card fade-up delay-2"><i class="fas fa-microchip"></i><h3>Технологии</h3><p>передовые технологии</p></div>
+                    <div class="stat-card fade-up delay-3"><i class="fas fa-leaf"></i><h3>Эко</h3><p>строгие стандарты</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРУКТУРА ЭКСПОРТА -->
+        <section class="exp-section bg-light">
+            <div class="container">
+                <div class="exp-block fade-up">
+                    <div class="chart-box">
+                        <h3 style="text-align:center; margin-bottom:20px;">Структура экспорта</h3>
+                        <canvas id="exportChart"></canvas>
+                        <div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:20px;">
+                            <span><i class="fas fa-circle" style="color:#4CAF50;"></i> Сухое молоко 40%</span>
+                            <span><i class="fas fa-circle" style="color:#2196F3;"></i> Сыры 25%</span>
+                            <span><i class="fas fa-circle" style="color:#FFC107;"></i> Масло 20%</span>
+                            <span><i class="fas fa-circle" style="color:#9C27B0;"></i> Другое 15%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>География экспорта</h3>
+                        <p>Наше молоко экспортируется в различные города Беларуси. Мы обеспечиваем стабильные поставки во все областные центры страны.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ГОРОДА -->
+        <section class="exp-section">
+            <div class="container">
+                <div class="section-title fade-up">Объемы экспорта по городам</div>
+                <div class="cities-grid">
+                    <div class="city-card fade-up"><i class="fas fa-city"></i><h4>Минск</h4><div class="tons">85</div><p>тонн/мес</p></div>
+                    <div class="city-card fade-up delay-1"><i class="fas fa-city"></i><h4>Гомель</h4><div class="tons">65</div><p>тонн/мес</p></div>
+                    <div class="city-card fade-up delay-2"><i class="fas fa-city"></i><h4>Витебск</h4><div class="tons">50</div><p>тонн/мес</p></div>
+                    <div class="city-card fade-up"><i class="fas fa-city"></i><h4>Брест</h4><div class="tons">45</div><p>тонн/мес</p></div>
+                    <div class="city-card fade-up delay-1"><i class="fas fa-city"></i><h4>Гродно</h4><div class="tons">40</div><p>тонн/мес</p></div>
+                    <div class="city-card fade-up delay-2"><i class="fas fa-city"></i><h4>Могилев</h4><div class="tons">35</div><p>тонн/мес</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КАРТА С МАРШРУТАМИ -->
+        <section class="exp-section bg-light">
+            <div class="container">
+                <div class="section-title fade-up">География поставок</div>
+                <div class="map-container fade-up">
+                    <div class="map-label">📍 Маршруты доставки: Минск, Гомель, Витебск, Брест, Гродно, Могилев</div>
+                    <div id="exportMap" style="width: 100%; height: 500px;"></div>
+                    <div style="display: flex; justify-content: center; gap: 15px; padding: 20px; background: #f5f5f5; flex-wrap: wrap;">
+                        <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-circle" style="color: #e91e63;"></i> Минск — 85 т/мес</span>
+                        <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-circle" style="color: #2196F3;"></i> Гомель — 65 т/мес</span>
+                        <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-circle" style="color: #4CAF50;"></i> Витебск — 50 т/мес</span>
+                        <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-circle" style="color: #FF9800;"></i> Брест — 45 т/мес</span>
+                        <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-circle" style="color: #9C27B0;"></i> Гродно — 40 т/мес</span>
+                        <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-circle" style="color: #00BCD4;"></i> Могилев — 35 т/мес</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЛОГИСТИКА -->
+        <section class="exp-section">
+            <div class="container">
+                <div class="section-title fade-up">Логистика и доставка</div>
+                <p class="section-subtitle fade-up">Надежная и своевременная доставка продукции по всей Беларуси</p>
+                <div class="logistics-grid">
+                    <div class="log-card fade-up">
+                        <img src="images/14.png" alt="Автомобильные перевозки">
+                        <h4>Автомобильные перевозки</h4>
+                        <p>Специализированный рефрижераторный транспорт во все регионы Беларуси</p>
+                    </div>
+                    <div class="log-card fade-up delay-1">
+                        <img src="images/66.png" alt="Оперативная доставка">
+                        <h4>Оперативная доставка</h4>
+                        <p>В течение 24 часов после производства для сохранения свежести</p>
+                    </div>
+                    <div class="log-card fade-up delay-2">
+                        <img src="images/61.png" alt="Холодовая цепь">
+                        <h4>Холодовая цепь</h4>
+                        <p>Соблюдение температурного режима на всех этапах транспортировки</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-col"><h4>Грушево-МИЛК</h4><p>Качество с 2010 года.</p></div><div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Главная</a></li></ul></div><div class="footer-col"><h4>Контакты</h4><ul><li><i class="fas fa-phone"></i> +375 (29) 222-78-45</li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Грушево-МИЛК.</p></div></div></footer>
+    <div id="chatbot-container"></div>
+    <script src="js/storage.js"></script><script src="js/main.js"></script><script src="js/animations.js"></script><script src="js/chatbot.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initChatbot();
+            
+            // График
+            const ctx = document.getElementById('exportChart')?.getContext('2d');
+            if (ctx) new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Сухое молоко', 'Сыры', 'Масло', 'Другое'],
+                    datasets: [{ data: [40, 25, 20, 15], backgroundColor: ['#4CAF50','#2196F3','#FFC107','#9C27B0'] }]
+                },
+                options: { plugins: { legend: { display: false } }, cutout: '55%' }
+            });
+            
+            // Карта
+            setTimeout(initExportMap, 500);
+        });
+        
+        function initExportMap() {
+            const mapContainer = document.getElementById('exportMap');
+            if (!mapContainer || mapContainer.dataset.loaded) return;
+            mapContainer.dataset.loaded = 'true';
+            
+            const farmLat = 52.008801;
+            const farmLng = 26.932238;
+            
+            const cities = [
+                { name: 'Минск', lat: 53.90, lng: 27.57, tons: 85, color: '#e91e63' },
+                { name: 'Гомель', lat: 52.43, lng: 31.00, tons: 65, color: '#2196F3' },
+                { name: 'Витебск', lat: 55.19, lng: 30.20, tons: 50, color: '#4CAF50' },
+                { name: 'Брест', lat: 52.10, lng: 23.70, tons: 45, color: '#FF9800' },
+                { name: 'Гродно', lat: 53.68, lng: 23.83, tons: 40, color: '#9C27B0' },
+                { name: 'Могилев', lat: 53.90, lng: 30.33, tons: 35, color: '#00BCD4' }
+            ];
+            
+            const map = L.map('exportMap').setView([53.5, 27.5], 7);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
+            
+            // Маркер фермы
+            const farmIcon = L.divIcon({
+                html: '<div style="background:#2e7d32;width:20px;height:20px;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);"></div>',
+                className: '',
+                iconSize: [26, 26],
+                iconAnchor: [13, 13]
+            });
+            L.marker([farmLat, farmLng], { icon: farmIcon }).addTo(map).bindPopup('<b>Грушево-МИЛК</b><br>Брестская область');
+            
+            // Рисуем линии и маркеры городов
+            cities.forEach(city => {
+                L.polyline([[farmLat, farmLng], [city.lat, city.lng]], {
+                    color: city.color, weight: 2, opacity: 0.6, dashArray: '8 4'
+                }).addTo(map);
+                
+                const cityIcon = L.divIcon({
+                    html: `<div style="background:${city.color};width:14px;height:14px;border-radius:50%;border:3px solid white;box-shadow:0 2px 5px rgba(0,0,0,0.3);"></div>`,
+                    className: '',
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10]
+                });
+                L.marker([city.lat, city.lng], { icon: cityIcon }).addTo(map).bindPopup(`<b>${city.name}</b><br>${city.tons} тонн/мес`);
+            });
+        }
+        
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(initExportMap, 500);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/accessibility.css" id="accessibility-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header glass">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Грушево-МИЛК</span>
+            </a>
+            <nav class="nav">
+    <ul class="nav-list">
+        <!-- ВЫПАДАЮЩЕЕ МЕНЮ "О ФЕРМЕ" -->
+        <li class="dropdown">
+            <a href="farm.html">О ферме <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="farm.html">О предприятии</a></li>
+                <li><a href="production.html">Производство</a></li>
+                <li><a href="export.html">Экспорт</a></li>
+                <li><a href="quality.html">Качество</a></li>
+            </ul>
+        </li>
+        
+        <!-- ОБЫЧНЫЕ ПУНКТЫ МЕНЮ -->
+        <li><a href="milk.html">Наше молоко</a></li>
+        <li><a href="news.html">Новости</a></li>
+        <li><a href="jobs.html">Вакансии</a></li>
+        
+        
+        <!-- ВЫПАДАЮЩЕЕ МЕНЮ "ПАРТНЕРЫ" -->
+        <li class="dropdown">
+            <a href="partners.html">Партнеры <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="partners.html">Наши партнеры</a></li>
+                <li><a href="analytics.html">Аналитика</a></li>
+            </ul>
+        </li>
+        
+        <!-- ОБЫЧНЫЕ ПУНКТЫ МЕНЮ -->
+        <li><a href="contact.html">Контакты</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div class="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+        <div class="header-controls">
+    <button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+    <button id="accessibilityToggle" class="icon-btn"><i class="fas fa-eye"></i></button>
+</div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="fade-up">Часто задаваемые вопросы</h1>
+                <p class="fade-up delay-1">Ответы на популярные вопросы</p>
+            </div>
+        </section>
+
+        <section class="faq-section section">
+            <div class="container">
+                <div class="faq-container">
+                    <div class="faq-item glass fade-up">
+                        <div class="faq-question">
+                            <h3>Как заказать продукцию оптом?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Для оптовых заказов свяжитесь с нашим отделом продаж по телефону +375 (29) 222-78-45 или заполните форму на странице "Контакты". Мы работаем с юридическими лицами и ИП.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass fade-up delay-1">
+                        <div class="faq-question">
+                            <h3>Есть ли у вас розничная продажа?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Наша продукция представлена в розничных сетях-партнерах по всей Беларуси. Прямой розничной продажи с фермы нет.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass fade-up delay-2">
+                        <div class="faq-question">
+                            <h3>Какие сертификаты качества у вас есть?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Предприятие сертифицировано по стандартам ISO 22000 и HACCP. Подробнее на странице "Качество".</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass fade-up">
+                        <div class="faq-question">
+                            <h3>Используете ли вы антибиотики?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Мы строго соблюдаем ветеринарное законодательство. Молоко от коров, проходящих лечение антибиотиками, не поступает в общий танк до полного выведения препарата из организма.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass fade-up delay-1">
+                        <div class="faq-question">
+                            <h3>Можно ли посетить ферму с экскурсией?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Да, мы проводим экскурсии для организованных групп по предварительной записи. Свяжитесь с нами для согласования даты и времени.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Грушево-МИЛК. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="chatbot-container"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initChatbot();
+            
+            // Аккордеон FAQ
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    faqItems.forEach(i => {
+                        if (i !== item) i.classList.remove('active');
+                    });
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

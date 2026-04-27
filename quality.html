@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#2e7d32">
+    <title>Качество | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/accessibility.css" id="accessibility-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .qual-hero { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 160px 0 80px; text-align: center; }
+        .qual-hero h1 { font-size: 3rem; color: #1b5e20; font-weight: 800; }
+        .qual-section { padding: 80px 0; }
+        .qual-section.bg-light { background: #f9faf9; }
+        .section-title { font-size: 2rem; color: #1b5e20; text-align: center; margin-bottom: 20px; }
+        .section-subtitle { text-align: center; color: #546e7a; margin-bottom: 50px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        
+        .qual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 60px; }
+        .qual-block img { width: 100%; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .qual-block h3 { font-size: 1.6rem; color: #1b5e20; margin-bottom: 15px; }
+        .qual-block p { line-height: 1.8; color: #444; margin-bottom: 15px; }
+        .qual-block ul { padding-left: 20px; }
+        .qual-block li { margin-bottom: 8px; color: #444; line-height: 1.6; }
+        
+        .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .approach-card { background: white; border-radius: 20px; padding: 35px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .approach-card i { font-size: 3rem; color: #4caf50; margin-bottom: 20px; }
+        .approach-card h4 { color: #1b5e20; margin-bottom: 12px; }
+        
+        .standards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .standard-card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .standard-card i { font-size: 2rem; color: #4caf50; margin-bottom: 15px; }
+        .standard-card h4 { color: #1b5e20; margin-bottom: 10px; }
+        
+        .steps-vertical { max-width: 800px; margin: 0 auto; }
+        .step-row { display: flex; gap: 30px; margin-bottom: 40px; }
+        .step-num { font-size: 3rem; font-weight: 700; color: #4caf50; opacity: 0.3; line-height: 1; min-width: 50px; }
+        .step-body h4 { color: #1b5e20; margin-bottom: 10px; }
+        .step-body p, .step-body li { color: #444; line-height: 1.7; }
+        
+        /* Схема "Как делают молоко" */
+        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 30px 0; }
+        .process-step { background: white; border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+        .process-step:hover { border-color: #4caf50; transform: translateY(-3px); }
+        .process-step.active { border-color: #2e7d32; background: #e8f5e9; }
+        .process-step .ps-num { width: 36px; height: 36px; background: #4caf50; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: 700; font-size: 0.9rem; }
+        .process-step h5 { font-size: 0.85rem; color: #1b5e20; }
+        .process-detail { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: none; }
+        .process-detail.active { display: block; }
+        .process-nav { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        
+        .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .cert-card { background: white; border-radius: 20px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; }
+        .cert-card .cert-img-box { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; background: #f9faf9; border-radius: 16px; margin-bottom: 15px; }
+        .cert-card .cert-img-box img { max-width: 90%; max-height: 180px; object-fit: contain; }
+        .cert-card h4 { color: #1b5e20; margin-bottom: 10px; }
+        
+        .faq-item { margin-bottom: 15px; border-radius: 16px; overflow: hidden; background: white; box-shadow: 0 5px 20px rgba(0,0,0,0.03); }
+        .faq-q { padding: 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; }
+        .faq-a { padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.3s; }
+        .faq-item.active .faq-a { padding: 0 20px 20px; max-height: 300px; }
+        
+        @media (max-width: 768px) {
+            .qual-block, .approach-grid, .standards-grid, .cert-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .step-row { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header glass">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i><span>Грушево-МИЛК</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="dropdown"><a href="farm.html">О ферме <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="farm.html">О предприятии</a></li><li><a href="production.html">Производство</a></li><li><a href="export.html">Экспорт</a></li><li><a href="quality.html">Качество</a></li></ul></li>
+                    <li><a href="milk.html">Наше молоко</a></li><li><a href="news.html">Новости</a></li><li><a href="jobs.html">Вакансии</a></li>
+                    <li class="dropdown"><a href="partners.html">Партнеры <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="partners.html">Наши партнеры</a></li><li><a href="analytics.html">Аналитика</a></li></ul></li>
+                    <li><a href="contact.html">Контакты</a></li><li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+            <div class="header-controls"><a href="admin-login.html" class="icon-btn"><i class="fas fa-user-lock"></i></a><button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button><button id="accessibilityToggle" class="icon-btn"><i class="fas fa-eye"></i></button></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="qual-hero"><div class="container"><h1 class="fade-up">Контроль качества</h1><p class="fade-up delay-1">Философия качества на каждом этапе производства</p></div></section>
+
+        <!-- НАШ ПОДХОД -->
+        <section class="qual-section">
+            <div class="container">
+                <div class="section-title fade-up">Наш подход к качеству</div>
+                <p class="section-subtitle fade-up">Качество — это не просто слово, а философия, которая пронизывает всю нашу работу</p>
+                <div class="approach-grid">
+                    <div class="approach-card fade-up">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h4>Строгий контроль</h4>
+                        <p>Контроль на всех этапах: от здоровья коров и качества кормов до хранения и транспортировки.</p>
+                    </div>
+                    <div class="approach-card fade-up delay-1">
+                        <i class="fas fa-flask"></i>
+                        <h4>Современная лаборатория</h4>
+                        <p>Оснащена оборудованием для всесторонних испытаний молока.</p>
+                    </div>
+                    <div class="approach-card fade-up delay-2">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Сертификация</h4>
+                        <p>Продукция соответствует всем национальным стандартам и проходит независимую сертификацию.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТАНДАРТЫ КАЧЕСТВА -->
+        <section class="qual-section bg-light">
+            <div class="container">
+                <div class="section-title fade-up">Стандарты качества</div>
+                <p class="section-subtitle fade-up">Стандарты, которые превосходят требования законодательства</p>
+                <div class="standards-grid">
+                    <div class="standard-card fade-up">
+                        <i class="fas fa-check-double"></i>
+                        <h4>Сертификация и контроль</h4>
+                        <p>Регулярная независимая сертификация, ежедневный контроль качества молока, проверки здоровья коров, соответствие санитарным нормам, контроль температурного режима.</p>
+                    </div>
+                    <div class="standard-card fade-up delay-1">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Экологическая устойчивость</h4>
+                        <p>Органические удобрения, бережное отношение к пастбищам, минимизация пластика, ответственное использование водных ресурсов.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                       <!-- НАША ЛАБОРАТОРИЯ -->
+        <section class="qual-section">
+            <div class="container">
+                <div class="qual-block fade-up">
+                    <div style="width:100%;height:350px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;border-radius:24px;overflow:hidden;">
+                        <img src="images/27.png" alt="Лаборатория" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';document.getElementById('labFallback').style.display='flex';">
+                        <div id="labFallback" style="display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;">
+                            <i class="fas fa-flask" style="font-size:5rem;color:#4caf50;"></i>
+                            <p style="margin-top:15px;color:#999;font-size:1.2rem;">Лаборатория</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Наша лаборатория</h3>
+                        <p>Современная лаборатория контроля качества — сердце нашей системы обеспечения качества. Каждая партия проходит тщательную проверку перед отправкой.</p>
+                        <p>Мы тестируем молоко на микробиологические показатели, содержание питательных веществ, наличие антибиотиков. Это гарантирует безопасность и высокое качество.</p>
+                    </div>
+                </div>
+                ...
+            </div>
+        </section>
+
+        <!-- ПРОЦЕСС КОНТРОЛЯ (4 шага) -->
+        <section class="qual-section bg-light">
+            <div class="container">
+                <div class="section-title fade-up">Процесс контроля качества</div>
+                <p class="section-subtitle fade-up">Непрерывный процесс на всех этапах производства</p>
+                
+                <div class="steps-vertical">
+                    <div class="step-row fade-up">
+                        <div class="step-num">01</div>
+                        <div class="step-body">
+                            <h4>Контроль здоровья коров</h4>
+                            <p>Здоровье коров — основа качества. Ветеринары проводят ежедневный осмотр, вакцинацию, профилактику. Коровы на лечении временно исключаются из производства.</p>
+                        </div>
+                    </div>
+                    <div class="step-row fade-up">
+                        <div class="step-num">02</div>
+                        <div class="step-body">
+                            <h4>Контроль процесса доения</h4>
+                            <p>Дезинфекция вымени, проверка первых струек, санитарная обработка оборудования. После доения молоко сразу охлаждается до 4°C.</p>
+                        </div>
+                    </div>
+                    <div class="step-row fade-up">
+                        <div class="step-num">03</div>
+                        <div class="step-body">
+                            <h4>Лабораторные испытания</h4>
+                            <p>Микробиологический и физико-химический анализ, проверка на антибиотики, органолептическая оценка. Только после всех проверок молоко допускается к реализации.</p>
+                        </div>
+                    </div>
+                    <div class="step-row fade-up">
+                        <div class="step-num">04</div>
+                        <div class="step-body">
+                            <h4>Контроль хранения и транспортировки</h4>
+                            <p>Хранение в танках из нержавеющей стали при 4°C. Транспортировка в рефрижераторах. Минимальное время от производства до потребителя.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КАК ДЕЛАЮТ МОЛОКО (интерактивная схема) -->
+        <section class="qual-section">
+            <div class="container">
+                <div class="section-title fade-up">Как делают молоко</div>
+                <p class="section-subtitle fade-up">Интерактивная схема производства молока на ферме Грушево</p>
+                
+                <div class="process-grid" id="processSteps">
+                    <div class="process-step active" data-step="1"><div class="ps-num">1</div><h5>Содержание коров</h5></div>
+                    <div class="process-step" data-step="2"><div class="ps-num">2</div><h5>Доение</h5></div>
+                    <div class="process-step" data-step="3"><div class="ps-num">3</div><h5>Охлаждение</h5></div>
+                    <div class="process-step" data-step="4"><div class="ps-num">4</div><h5>Контроль качества</h5></div>
+                    <div class="process-step" data-step="5"><div class="ps-num">5</div><h5>Пастеризация</h5></div>
+                    <div class="process-step" data-step="6"><div class="ps-num">6</div><h5>Гомогенизация</h5></div>
+                    <div class="process-step" data-step="7"><div class="ps-num">7</div><h5>Упаковка</h5></div>
+                    <div class="process-step" data-step="8"><div class="ps-num">8</div><h5>Хранение</h5></div>
+                </div>
+                
+                <div class="process-detail active" id="detail-1">
+                    <h4>Содержание и уход за коровами</h4>
+                    <p>Качество молока начинается с правильного содержания коров:</p>
+                    <ul>
+                        <li>Свободный выпас на экологически чистых пастбищах</li>
+                        <li>Сбалансированный рацион из натуральных кормов</li>
+                        <li>Регулярный ветеринарный контроль</li>
+                        <li>Комфортные условия содержания</li>
+                        <li>Чистая питьевая вода</li>
+                    </ul>
+                </div>
+                <div class="process-detail" id="detail-2"><h4>Доение</h4><p>Автоматизированный процесс в доильном зале «Карусель». Вымя очищается, первые струйки проверяются. Молоко не контактирует с воздухом.</p></div>
+                <div class="process-detail" id="detail-3"><h4>Охлаждение</h4><p>Сразу после доения молоко охлаждается до 4°C в танках из пищевой нержавеющей стали. Это сохраняет полезные свойства.</p></div>
+                <div class="process-detail" id="detail-4"><h4>Контроль качества</h4><p>Лабораторные испытания: микробиология, физико-химия, антибиотики, органолептика. Только после проверок — допуск к реализации.</p></div>
+                <div class="process-detail" id="detail-5"><h4>Пастеризация</h4><p>Щадящая пастеризация при 72-76°C в течение 15-20 секунд. Уничтожает вредные микроорганизмы, сохраняя полезные свойства.</p></div>
+                <div class="process-detail" id="detail-6"><h4>Гомогенизация</h4><p>Процесс разбивания жировых шариков для равномерной консистенции. Молоко становится однородным и не расслаивается.</p></div>
+                <div class="process-detail" id="detail-7"><h4>Упаковка</h4><p>Розлив в стерильную упаковку (0.5л, 1л, 2л). Экологичная упаковка защищает от света и воздуха.</p></div>
+                <div class="process-detail" id="detail-8"><h4>Хранение</h4><p>Готовая продукция хранится при 4°C. Доставка в рефрижераторах в течение 24 часов для сохранения свежести.</p></div>
+                
+                <div class="process-nav">
+                    <button class="btn btn-outline" onclick="changeStep(-1)" style="color:#2e7d32;border-color:#2e7d32;">← Предыдущий</button>
+                    <button class="btn btn-primary" onclick="changeStep(1)">Следующий →</button>
+                </div>
+            </div>
+        </section>
+
+                        <!-- СЕРТИФИКАТЫ -->
+        <section class="qual-section bg-light">
+            <div class="container">
+                <div class="section-title fade-up">Наши сертификаты</div>
+                <p class="section-subtitle fade-up">Качество подтверждено независимыми сертификационными органами</p>
+                <div class="cert-grid">
+                    
+                    <div class="cert-card fade-up">
+                        <div style="width:100%;height:200px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;border-radius:16px;margin-bottom:15px;">
+                            <img src="images/15.png" alt="ISO 22000" style="max-width:90%;max-height:180px;object-fit:contain;" onerror="this.style.display='none';document.getElementById('fallback1').style.display='block';">
+                            <div id="fallback1" style="display:none;text-align:center;">
+                                <i class="fas fa-certificate" style="font-size:5rem;color:#4caf50;"></i>
+                                <p style="margin-top:10px;color:#999;">ISO 22000</p>
+                            </div>
+                        </div>
+                        <h4>ISO 22000</h4>
+                        <p>Международный стандарт безопасности пищевой продукции.</p>
+                    </div>
+                    
+                    <div class="cert-card fade-up delay-1">
+                        <div style="width:100%;height:200px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;border-radius:16px;margin-bottom:15px;">
+                            <img src="images/16.png" alt="HACCP" style="max-width:90%;max-height:180px;object-fit:contain;" onerror="this.style.display='none';document.getElementById('fallback2').style.display='block';">
+                            <div id="fallback2" style="display:none;text-align:center;">
+                                <i class="fas fa-shield-alt" style="font-size:5rem;color:#2196F3;"></i>
+                                <p style="margin-top:10px;color:#999;">HACCP</p>
+                            </div>
+                        </div>
+                        <h4>HACCP</h4>
+                        <p>Система анализа рисков и критических контрольных точек.</p>
+                    </div>
+                    
+                    <div class="cert-card fade-up delay-2">
+                        <div style="width:100%;height:200px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;border-radius:16px;margin-bottom:15px;">
+                            <img src="images/17.png" alt="Органический" style="max-width:90%;max-height:180px;object-fit:contain;" onerror="this.style.display='none';document.getElementById('fallback3').style.display='block';">
+                            <div id="fallback3" style="display:none;text-align:center;">
+                                <i class="fas fa-leaf" style="font-size:5rem;color:#8BC34A;"></i>
+                                <p style="margin-top:10px;color:#999;">Organic</p>
+                            </div>
+                        </div>
+                        <h4>Органический сертификат</h4>
+                        <p>Подтверждает органическое происхождение продукции.</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        
+
+    <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-col"><h4>Грушево-МИЛК</h4><p>Качество с 2010 года.</p></div><div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Главная</a></li></ul></div><div class="footer-col"><h4>Контакты</h4><ul><li><i class="fas fa-phone"></i> +375 (29) 222-78-45</li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Грушево-МИЛК.</p></div></div></footer>
+    <div id="chatbot-container"></div>
+    <script src="js/storage.js"></script><script src="js/main.js"></script><script src="js/animations.js"></script><script src="js/chatbot.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initChatbot);
+        
+        let currentProcessStep = 1;
+        const totalSteps = 8;
+        
+        function showStep(n) {
+            document.querySelectorAll('.process-step').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.process-detail').forEach(d => d.classList.remove('active'));
+            document.querySelector(`.process-step[data-step="${n}"]`)?.classList.add('active');
+            document.getElementById(`detail-${n}`)?.classList.add('active');
+            currentProcessStep = n;
+        }
+        
+        function changeStep(dir) {
+            let next = currentProcessStep + dir;
+            if (next < 1) next = totalSteps;
+            if (next > totalSteps) next = 1;
+            showStep(next);
+        }
+        
+        document.querySelectorAll('.process-step').forEach(step => {
+            step.addEventListener('click', () => showStep(parseInt(step.dataset.step)));
+        });
+    </script>
+</body>
+</html>

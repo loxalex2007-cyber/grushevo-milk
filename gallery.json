@@ -1,0 +1,11 @@
+[
+  { "id": 1, "title": "Вид на ферму", "category": "farm" },
+  { "id": 2, "title": "Корпуса", "category": "farm" },
+  { "id": 3, "title": "Доильный зал", "category": "production" },
+  { "id": 4, "title": "Лаборатория", "category": "production" },
+  { "id": 5, "title": "Дойное стадо", "category": "animals" },
+  { "id": 6, "title": "Тёлочки", "category": "animals" },
+  { "id": 7, "title": "Кормоцех", "category": "farm" },
+  { "id": 8, "title": "Танки охлаждения", "category": "production" },
+  { "id": 9, "title": "На пастбище", "category": "animals" }
+]

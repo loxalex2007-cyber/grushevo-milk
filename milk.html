@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#2e7d32">
+    <title>Наше молоко | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/accessibility.css" id="accessibility-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .milk-hero { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 160px 0 80px; text-align: center; }
+        .milk-hero h1 { font-size: 3rem; color: #1b5e20; font-weight: 800; }
+        .milk-section { padding: 80px 0; }
+        .milk-section.bg-light { background: #f9faf9; }
+        .section-title { font-size: 2rem; color: #1b5e20; text-align: center; margin-bottom: 50px; }
+        
+        .milk-block { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 60px; }
+        .milk-block img { width: 100%; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .milk-block h3 { font-size: 1.8rem; color: #1b5e20; margin-bottom: 20px; }
+        .milk-block p { line-height: 1.8; color: #444; font-size: 1.05rem; margin-bottom: 15px; }
+        .milk-block ul { list-style: none; padding: 0; }
+        .milk-block li { padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; align-items: center; gap: 12px; }
+        .milk-block li i { color: #4caf50; font-size: 1.3rem; }
+        
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 50px 0; }
+        .stat-box { background: white; border-radius: 20px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .stat-box i { font-size: 2.5rem; color: #4caf50; margin-bottom: 12px; }
+        .stat-box .value { font-size: 2rem; font-weight: 700; color: #1b5e20; }
+        .stat-box .label { color: #78909c; font-size: 0.9rem; }
+        
+        .calc-box { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 32px; padding: 50px; margin: 50px 0; }
+        .calc-box h3 { text-align: center; font-size: 1.8rem; color: #1b5e20; margin-bottom: 30px; }
+        .calc-row { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        .calc-row input { width: 80px; padding: 12px; font-size: 1.3rem; text-align: center; border: 2px solid #4caf50; border-radius: 12px; }
+        .calc-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .calc-item { background: white; border-radius: 16px; padding: 20px; text-align: center; }
+        .calc-item .val { font-size: 1.6rem; font-weight: 700; color: #2e7d32; }
+        
+        .export-block { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: white; border-radius: 32px; padding: 60px; }
+        .export-block h3 { font-size: 1.8rem; margin-bottom: 30px; }
+        .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .export-list { list-style: none; padding: 0; }
+        .export-list li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; gap: 12px; }
+        .export-list i { color: #81c784; }
+        .export-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .export-stat { background: rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; text-align: center; }
+        .export-stat i { font-size: 2rem; color: #a5d6a7; margin-bottom: 10px; }
+        
+        .quiz-box { background: white; border-radius: 32px; padding: 50px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .quiz-box h3 { text-align: center; font-size: 1.8rem; color: #1b5e20; }
+        .quiz-progress { height: 6px; background: #e0e0e0; border-radius: 3px; margin: 20px 0; }
+        .quiz-progress-bar { height: 100%; background: #4caf50; border-radius: 3px; transition: width 0.3s; }
+        .quiz-question { font-size: 1.2rem; font-weight: 600; margin: 20px 0; }
+        .quiz-options { display: grid; gap: 12px; }
+        .quiz-option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 14px; cursor: pointer; transition: all 0.3s; background: white; }
+        .quiz-option:hover { border-color: #4caf50; background: #f1f8e9; }
+        .quiz-option.correct { border-color: #4caf50; background: #e8f5e9; }
+        .quiz-option.wrong { border-color: #f44336; background: #ffebee; }
+        .quiz-result { text-align: center; display: none; }
+        .quiz-score { font-size: 3rem; font-weight: 700; color: #2e7d32; }
+        
+        @media (max-width: 768px) {
+            .milk-block { grid-template-columns: 1fr; gap: 30px; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .calc-results { grid-template-columns: repeat(2, 1fr); }
+            .export-grid { grid-template-columns: 1fr; }
+            .export-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header glass">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i><span>Грушево-МИЛК</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="dropdown"><a href="farm.html">О ферме <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="farm.html">О предприятии</a></li><li><a href="production.html">Производство</a></li><li><a href="export.html">Экспорт</a></li><li><a href="quality.html">Качество</a></li></ul></li>
+                    <li><a href="milk.html">Наше молоко</a></li><li><a href="news.html">Новости</a></li><li><a href="jobs.html">Вакансии</a></li>
+                    <li class="dropdown"><a href="partners.html">Партнеры <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="partners.html">Наши партнеры</a></li><li><a href="analytics.html">Аналитика</a></li></ul></li>
+                    <li><a href="contact.html">Контакты</a></li><li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+            <div class="header-controls"><a href="admin-login.html" class="icon-btn"><i class="fas fa-user-lock"></i></a><button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button><button id="accessibilityToggle" class="icon-btn"><i class="fas fa-eye"></i></button></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="milk-hero">
+            <div class="container">
+                <h1 class="fade-up">Наше молоко</h1>
+                <p class="fade-up delay-1">Мы производим натуральное цельное молоко высочайшего качества</p>
+            </div>
+        </section>
+
+        <!-- БЛОК 1: ФОТО + ТЕКСТ - Цельное молоко -->
+        <section class="milk-section">
+            <div class="container">
+                <div class="milk-block fade-up">
+                    <img src="images/50.png" alt="Свежее молоко">
+                    <div>
+                        <h3>Цельное фермерское молоко на экспорт</h3>
+                        <p>Наше молоко получают от коров, выращенных на свободном выпасе, питающихся натуральными травами. Молоко проходит минимальную обработку, чтобы сохранить все полезные свойства и натуральный вкус.</p>
+                        <p>Мы специализируемся исключительно на экспорте высококачественного цельного молока.</p>
+                    </div>
+                </div>
+                
+                <!-- Характеристики -->
+                <div class="stats-row fade-up">
+                    <div class="stat-box"><i class="fas fa-tint"></i><div class="value">3.5-4.5%</div><div class="label">Жирность</div></div>
+                    <div class="stat-box"><i class="fas fa-flask"></i><div class="value">3.2-3.5%</div><div class="label">Белок</div></div>
+                    <div class="stat-box"><i class="fas fa-calendar-check"></i><div class="value">7 дней</div><div class="label">Срок годности</div></div>
+                    <div class="stat-box"><i class="fas fa-truck"></i><div class="value">От 500 л</div><div class="label">Объем поставок</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК 2: ФОТО + ТЕКСТ - Полезные свойства -->
+        <section class="milk-section bg-light">
+            <div class="container">
+                <div class="milk-block fade-up">
+                    <div>
+                        <h3>Полезные свойства нашего молока</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Богато кальцием и витаминами A, D, E</li>
+                            <li><i class="fas fa-check-circle"></i> Содержит полезные жиры и белки</li>
+                            <li><i class="fas fa-check-circle"></i> Не содержит антибиотиков и гормонов роста</li>
+                            <li><i class="fas fa-check-circle"></i> Натуральный вкус без добавок и консервантов</li>
+                        </ul>
+                    </div>
+                    <img src="images/63.png" alt="Молоко Минская Марка">
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК 3: ФОТО + ТЕКСТ - Продукция -->
+        <section class="milk-section">
+            <div class="container">
+                <div class="milk-block fade-up">
+                    <img src="images/64.png" alt="Творог и молоко">
+                    <div>
+                        <h3>Наша продукция</h3>
+                        <p>Из нашего молока производятся творог, сыры и другая молочная продукция высочайшего качества. Вся продукция сертифицирована по стандартам ISO 22000 и HACCP.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК 4: ФОТО + ТЕКСТ - Фермерские рынки -->
+        <section class="milk-section bg-light">
+            <div class="container">
+                <div class="milk-block fade-up">
+                    <div>
+                        <h3>Расширение сотрудничества с фермерскими рынками Беларуси</h3>
+                        <p>Мы активно расширяем присутствие нашей продукции на фермерских рынках по всей Беларуси. Наши партнеры — это локальные производители и фермерские хозяйства.</p>
+                    </div>
+                    <img src="images/73rinok.png" alt="Фермерские рынки">
+                </div>
+            </div>
+        </section>
+        <!-- БЛОК 5: Натуральность + Счастливые коровы + Высокое качество -->
+        <section class="milk-section">
+            <div class="container">
+                <div class="section-title fade-up">Почему наше молоко особенное</div>
+                
+                <div class="milk-block fade-up">
+                    <img src="images/3.png" alt="Коровы на выпасе">
+                    <div>
+                        <h3>Натуральность</h3>
+                        <p>Наше молоко не подвергается ультрапастеризации, сохраняя все полезные вещества и натуральный вкус.</p>
+                        <h3 style="margin-top: 25px;">Счастливые коровы</h3>
+                        <p>Наши коровы свободно пасутся на экологически чистых пастбищах и получают только натуральный корм.</p>
+                        <h3 style="margin-top: 25px;">Высокое качество</h3>
+                        <p>Каждая партия молока проходит строгий контроль качества, гарантируя безопасность и отличный вкус.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК 6: Польза молока - 4 элемента -->
+        <section class="milk-section bg-light">
+            <div class="container">
+                <div class="section-title fade-up">Польза нашего молока</div>
+                <p style="text-align: center; max-width: 700px; margin: 0 auto 50px; color: #546e7a;">Натуральное молоко с фермы Грушево — источник ценных питательных веществ для здоровья. Молоко — один из самых полноценных природных продуктов.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px;">
+                    <div class="stat-box fade-up">
+                        <i class="fas fa-bone"></i>
+                        <h4 style="color: #1b5e20; margin: 12px 0;">Кальций и фосфор</h4>
+                        <p style="color: #78909c; font-size: 0.9rem;">Для здоровья костей и зубов. Около 120 мг кальция на 100 мл.</p>
+                    </div>
+                    <div class="stat-box fade-up delay-1">
+                        <i class="fas fa-dumbbell"></i>
+                        <h4 style="color: #1b5e20; margin: 12px 0;">Белки высокого качества</h4>
+                        <p style="color: #78909c; font-size: 0.9rem;">Все аминокислоты для организма. Около 3.2-3.5% белка.</p>
+                    </div>
+                    <div class="stat-box fade-up delay-2">
+                        <i class="fas fa-oil-can"></i>
+                        <h4 style="color: #1b5e20; margin: 12px 0;">Полезные жиры</h4>
+                        <p style="color: #78909c; font-size: 0.9rem;">Более 400 жирных кислот. Источник энергии.</p>
+                    </div>
+                    <div class="stat-box fade-up delay-3">
+                        <i class="fas fa-capsules"></i>
+                        <h4 style="color: #1b5e20; margin: 12px 0;">Витамины</h4>
+                        <p style="color: #78909c; font-size: 0.9rem;">A, D, E, K и группы B. Витамин D помогает усваивать кальций.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Молочная карта здоровья -->
+        <section class="milk-section">
+            <div class="container">
+                <div class="calc-box fade-up">
+                    <h3><i class="fas fa-heart" style="color: #e91e63;"></i> Молочная карта здоровья</h3>
+                    <p style="text-align: center; color: #546e7a; margin-bottom: 30px;">Узнайте, сколько полезных веществ вы получаете с нашим молоком</p>
+                    <div class="calc-row">
+                        <label style="font-weight: 500;">Как часто вы пьете молоко в неделю?</label>
+                        <input type="number" id="milkFreq" min="0" max="14" value="3">
+                        <span style="font-weight: 500;">раз</span>
+                    </div>
+                    <button onclick="calcMilk()" style="display: block; margin: 0 auto 30px; padding: 14px 40px; background: #2e7d32; color: white; border: none; border-radius: 30px; font-size: 1.1rem; cursor: pointer; font-weight: 600;">Рассчитать</button>
+                    <div class="calc-results">
+                        <div class="calc-item"><i class="fas fa-bone" style="color:#4caf50;"></i><div class="val" id="rCalcium">0</div><div>мг кальция</div></div>
+                        <div class="calc-item"><i class="fas fa-dumbbell" style="color:#2196f3;"></i><div class="val" id="rProtein">0</div><div>г белка</div></div>
+                        <div class="calc-item"><i class="fas fa-sun" style="color:#ff9800;"></i><div class="val" id="rVitD">0</div><div>мкг вит. D</div></div>
+                        <div class="calc-item"><i class="fas fa-fire" style="color:#f44336;"></i><div class="val" id="rEnergy">0</div><div>ккал</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экспорт молока -->
+        <section class="milk-section">
+            <div class="container">
+                <div class="export-block fade-up">
+                    <div class="export-grid">
+                        <div>
+                            <h3>Экспорт молока</h3>
+                            <p style="margin-bottom: 25px; opacity: 0.9;">Мы специализируемся на экспорте высококачественного цельного молока</p>
+                            <h4>Наши преимущества</h4>
+                            <ul class="export-list">
+                                <li><i class="fas fa-check"></i> Стабильные поставки в течение всего года</li>
+                                <li><i class="fas fa-check"></i> Строгий контроль качества каждой партии</li>
+                                <li><i class="fas fa-check"></i> Соответствие международным стандартам</li>
+                                <li><i class="fas fa-check"></i> Гибкие условия сотрудничества</li>
+                                <li><i class="fas fa-check"></i> Полный пакет сопроводительных документов</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <img src="images/5.png" alt="Premium milk export" style="width: 100%; border-radius: 20px; margin-bottom: 20px;">
+                            <div class="export-stats">
+                                <div class="export-stat"><i class="fas fa-weight-scale"></i><h4>Мин. объем</h4><p>От 500 л</p></div>
+                                <div class="export-stat"><i class="fas fa-box"></i><h4>Упаковка</h4><p>Спец. контейнеры</p></div>
+                                <div class="export-stat"><i class="fas fa-globe"></i><h4>Логистика</h4><p>В любую точку</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Викторина -->
+        <section class="milk-section bg-light">
+            <div class="container">
+                <div class="quiz-box fade-up">
+                    <h3><i class="fas fa-question-circle" style="color: #ff9800;"></i> Викторина: Как правильно хранить молоко?</h3>
+                    <p style="text-align: center; color: #78909c;">Ответьте на 5 вопросов</p>
+                    <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgress" style="width: 0%;"></div></div>
+                    <div id="quizArea">
+                        <div class="quiz-question" id="quizQuestion"></div>
+                        <div class="quiz-options" id="quizOptions"></div>
+                    </div>
+                    <div class="quiz-result" id="quizResult">
+                        <i class="fas fa-trophy" style="font-size: 4rem; color: #ff9800;"></i>
+                        <div class="quiz-score" id="quizScore"></div>
+                        <p style="font-size: 1.2rem;" id="quizMessage"></p>
+                        <button onclick="restartQuiz()" style="padding: 12px 30px; background: #2e7d32; color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: 600; margin-top: 15px;">Пройти заново</button>
+                    </div>
+                    <button id="quizNextBtn" onclick="nextQuestion()" style="display: none; margin: 20px auto 0; padding: 12px 30px; background: #2e7d32; color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: 600;">Далее <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4>Грушево-МИЛК</h4><p>Качество с 2010 года.</p></div>
+                <div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Главная</a></li><li><a href="farm.html">О ферме</a></li><li><a href="milk.html">Наше молоко</a></li></ul></div>
+                <div class="footer-col"><h4>Контакты</h4><ul><li><i class="fas fa-phone"></i> +375 (29) 222-78-45</li><li><i class="fas fa-envelope"></i> milik5@tut.by</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Грушево-МИЛК.</p></div>
+        </div>
+    </footer>
+
+    <div id="chatbot-container"></div>
+    <script src="js/storage.js"></script><script src="js/main.js"></script><script src="js/animations.js"></script><script src="js/chatbot.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initChatbot);
+        function calcMilk() {
+            const f = parseInt(document.getElementById('milkFreq').value) || 0;
+            const m = f * 250;
+            document.getElementById('rCalcium').textContent = Math.round(m / 100 * 120);
+            document.getElementById('rProtein').textContent = (m / 100 * 3.4).toFixed(1);
+            document.getElementById('rVitD').textContent = (m / 100 * 0.5).toFixed(1);
+            document.getElementById('rEnergy').textContent = Math.round(m / 100 * 65);
+        }
+        
+        const qData = [
+            { q: '1. При какой температуре лучше хранить свежее молоко?', o: ['+10...+15°C', '+2...+6°C', '-5...0°C', 'Комнатная'], a: 1 },
+            { q: '2. Сколько дней хранится свежее молоко в холодильнике?', o: ['1-2 дня', '14 дней', '7 дней', '30 дней'], a: 2 },
+            { q: '3. Можно ли замораживать молоко?', o: ['Нет', 'Да, до 3 месяцев', 'Только кипяченое', 'На любой срок'], a: 1 },
+            { q: '4. В какой посуде лучше хранить?', o: ['Пластик', 'Металл', 'Стекло/керамика', 'Любая'], a: 2 },
+            { q: '5. Как понять что молоко испортилось?', o: ['Цвет', 'Кислый запах', 'Пузырьки', 'Густота'], a: 1 }
+        ];
+        let cq = 0, sc = 0;
+        function lq() {
+            if (cq >= qData.length) { sr(); return; }
+            const q = qData[cq];
+            document.getElementById('quizQuestion').textContent = q.q;
+            document.getElementById('quizOptions').innerHTML = q.o.map((o, i) => `<button class="quiz-option" onclick="sa(${i},this)">${o}</button>`).join('');
+            document.getElementById('quizNextBtn').style.display = 'none';
+            document.getElementById('quizProgress').style.width = ((cq/qData.length)*100)+'%';
+        }
+        function sa(i, b) {
+            const q = qData[cq];
+            document.querySelectorAll('.quiz-option').forEach(x => x.style.pointerEvents = 'none');
+            if (i === q.a) { b.classList.add('correct'); sc++; }
+            else { b.classList.add('wrong'); document.querySelectorAll('.quiz-option')[q.a].classList.add('correct'); }
+            document.getElementById('quizNextBtn').style.display = 'block';
+        }
+        function nextQuestion() { cq++; lq(); }
+        function sr() {
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('quizNextBtn').style.display = 'none';
+            document.getElementById('quizProgress').style.width = '100%';
+            const r = document.getElementById('quizResult'); r.style.display = 'block';
+            document.getElementById('quizScore').textContent = sc + '/5';
+            document.getElementById('quizMessage').textContent = sc === 5 ? 'Отлично! Вы эксперт!' : sc >= 3 ? 'Хорошо!' : 'Почитайте о хранении молока!';
+        }
+        function restartQuiz() { cq = 0; sc = 0; document.getElementById('quizArea').style.display = 'block'; document.getElementById('quizResult').style.display = 'none'; document.getElementById('quizProgress').style.width = '0%'; lq(); }
+        document.addEventListener('DOMContentLoaded', () => { lq(); setTimeout(calcMilk, 200); });
+    </script>
+</body>
+</html>

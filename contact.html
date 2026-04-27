@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#2e7d32">
+    <title>Контакты | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/accessibility.css" id="accessibility-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 160px 0 80px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+        
+        .contact-card h2 {
+            margin-bottom: 30px;
+            color: #1b5e20;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9faf9;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            background: #e8f5e9;
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .contact-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .contact-text h4 {
+            margin-bottom: 5px;
+            color: #1b5e20;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: #546e7a;
+            text-decoration: none;
+        }
+        
+        .contact-text a:hover {
+            color: #2e7d32;
+        }
+        
+        .working-hours {
+            background: #fff8e1;
+            border-left: 4px solid #ff9800;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+        
+        .working-hours i {
+            color: #ff9800;
+            margin-right: 10px;
+        }
+        
+        .map-container {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header glass">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i><span>Грушево-МИЛК</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="dropdown">
+                        <a href="farm.html">О ферме <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="farm.html">О предприятии</a></li>
+                            <li><a href="production.html">Производство</a></li>
+                            <li><a href="export.html">Экспорт</a></li>
+                            <li><a href="quality.html">Качество</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="milk.html">Наше молоко</a></li>
+                    <li><a href="news.html">Новости</a></li>
+                    <li><a href="jobs.html">Вакансии</a></li>
+                    
+                    <li class="dropdown">
+                        <a href="partners.html">Партнеры <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="partners.html">Наши партнеры</a></li>
+                            <li><a href="analytics.html">Аналитика</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">Контакты</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+            <div class="header-controls">
+                <a href="admin-login.html" class="icon-btn"><i class="fas fa-user-lock"></i></a>
+                <button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+                <button id="accessibilityToggle" class="icon-btn"><i class="fas fa-eye"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-hero">
+            <div class="container">
+                <h1 class="fade-up" style="font-size: 3rem; color: #1b5e20; text-align: center;">Контакты</h1>
+                <p class="fade-up delay-1" style="text-align: center; font-size: 1.2rem; color: #2e5e2e;">Свяжитесь с нами удобным способом</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="contact-grid">
+                    <!-- Контактная информация -->
+                    <div class="contact-card fade-up">
+                        <h2><i class="fas fa-address-card" style="margin-right: 10px; color: #4caf50;"></i>Наши контакты</h2>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-text">
+                                <h4>Телефон</h4>
+                                <a href="tel:+375292227845">+375 (29) 222-78-45</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <a href="mailto:milik5@tut.by">milik5@tut.by</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-text">
+                                <h4>Адрес</h4>
+                                <p>Республика Беларусь, Брестская область, Столинский район, сельсовет Бережновский, 1,3 км северо-восточнее д. Бор-Дубенец</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div class="contact-text">
+                                <h4>Режим работы</h4>
+                                <div class="working-hours">
+                                    <p><i class="fas fa-calendar-check"></i> <strong>Пн-Пт:</strong> 8:00 - 17:00</p>
+                                    <p><i class="fas fa-calendar-times"></i> <strong>Сб-Вс:</strong> выходной</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Форма обратной связи -->
+                    <div class="contact-card fade-up delay-1">
+                        <h2><i class="fas fa-paper-plane" style="margin-right: 10px; color: #4caf50;"></i>Напишите нам</h2>
+                        
+                        <form id="contactForm" style="display: flex; flex-direction: column; gap: 15px;">
+                            <input type="text" id="firstName" placeholder="Имя *" required style="padding: 14px 18px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-size: 1rem;">
+                            <input type="text" id="lastName" placeholder="Фамилия *" required style="padding: 14px 18px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-size: 1rem;">
+                            <input type="text" id="company" placeholder="Компания" style="padding: 14px 18px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-size: 1rem;">
+                            <input type="email" id="email" placeholder="Email *" required style="padding: 14px 18px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-size: 1rem;">
+                            <input type="tel" id="phone" placeholder="Телефон" style="padding: 14px 18px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-size: 1rem;">
+                            <textarea id="message" placeholder="Сообщение *" rows="4" required style="padding: 14px 18px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-size: 1rem;"></textarea>
+                            <button type="submit" style="padding: 16px; background: linear-gradient(135deg, #2e7d32, #4caf50); color: white; border: none; border-radius: 12px; font-size: 1.1rem; cursor: pointer; font-weight: 600;">
+                                <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Отправить
+                            </button>
+                        </form>
+                        <div id="formMessage" style="margin-top: 15px; text-align: center;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КАРТА -->
+        <section class="section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 30px; font-size: 2rem; color: #1b5e20;" class="fade-up">
+                    <i class="fas fa-map-marked-alt" style="color: #2e7d32; margin-right: 10px;"></i>Как нас найти
+                </h2>
+                
+                <div class="map-container fade-up">
+                    <div style="text-align: center; padding: 15px; background: #2e7d32; color: white; font-weight: 500; font-size: 1rem;">
+                        📍 52.008801, 26.932238 — 1,3 км северо-восточнее д. Бор-Дубенец
+                    </div>
+                    
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=26.90%2C52.00%2C26.96%2C52.02&layer=mapnik&marker=52.008801%2C26.932238"
+                        width="100%" 
+                        height="450" 
+                        frameborder="0"
+                        style="border: none; display: block;"
+                        allowfullscreen>
+                    </iframe>
+                    
+                    <div style="display: flex; justify-content: center; gap: 15px; padding: 20px; background: #f5f5f5; flex-wrap: wrap;">
+                        <a href="https://yandex.ru/maps/?ll=26.932238%2C52.008801&z=16&pt=26.932238,52.008801,pm2rdl" 
+                           target="_blank" 
+                           style="padding: 12px 24px; background: #fc3f1d; color: white; border-radius: 30px; text-decoration: none; font-weight: 500; display: inline-block;">
+                            <i class="fas fa-map"></i> Открыть в Яндекс.Картах
+                        </a>
+                        <a href="https://www.google.com/maps?q=52.008801,26.932238" 
+                           target="_blank" 
+                           style="padding: 12px 24px; background: #4285f4; color: white; border-radius: 30px; text-decoration: none; font-weight: 500; display: inline-block;">
+                            <i class="fas fa-map-marker-alt"></i> Открыть в Google Картах
+                        </a>
+                        <a href="https://www.openstreetmap.org/?mlat=52.008801&mlon=26.932238&zoom=16" 
+                           target="_blank" 
+                           style="padding: 12px 24px; background: #7caf5a; color: white; border-radius: 30px; text-decoration: none; font-weight: 500; display: inline-block;">
+                            <i class="fas fa-globe"></i> Открыть в OpenStreetMap
+                        </a>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; margin-top: 20px; color: #78909c; font-size: 0.95rem;" class="fade-up">
+                    <i class="fas fa-info-circle"></i> 
+                    Республика Беларусь, Брестская область, Столинский район, сельсовет Бережновский, 1,3 км северо-восточнее д. Бор-Дубенец
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Грушево-МИЛК</h4>
+                    <p>Качество, которому доверяют с 2010 года.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="farm.html">О ферме</a></li>
+                        <li><a href="milk.html">Наше молоко</a></li>
+                        <li><a href="news.html">Новости</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +375 (29) 222-78-45</li>
+                        <li><i class="fas fa-envelope"></i> milik5@tut.by</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Брестская обл., Столинский р-н, 1,3 км северо-восточнее д. Бор-Дубенец</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Грушево-МИЛК. Все права защищены.</p>
+                <div style="margin-top: 10px;">
+                    <a href="admin-login.html" style="color: rgba(255,255,255,0.5); text-decoration: none;">
+                        <i class="fas fa-lock"></i> Вход для администратора
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="chatbot-container"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initChatbot();
+            
+            const form = document.getElementById('contactForm');
+            const msgDiv = document.getElementById('formMessage');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const message = {
+                        firstName: document.getElementById('firstName').value,
+                        lastName: document.getElementById('lastName').value,
+                        company: document.getElementById('company').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        message: document.getElementById('message').value,
+                        date: new Date().toISOString()
+                    };
+                    
+                    const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                    messages.push(message);
+                    localStorage.setItem('contactMessages', JSON.stringify(messages));
+                    
+                    msgDiv.innerHTML = '<span style="color: #2e7d32;"><i class="fas fa-check-circle"></i> Сообщение отправлено! Мы свяжемся с вами.</span>';
+                    form.reset();
+                    
+                    setTimeout(() => msgDiv.innerHTML = '', 5000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

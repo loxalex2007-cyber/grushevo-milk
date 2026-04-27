@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#2e7d32">
+    <title>Новое оборудование | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/accessibility.css" id="accessibility-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .detail-hero { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: white; padding: 150px 0 50px; text-align: center; }
+        .detail-hero h1 { font-size: 2.2rem; max-width: 800px; margin: 0 auto; }
+        .detail-container { max-width: 850px; margin: 0 auto; padding: 40px 20px; }
+        .detail-container img { width: 100%; border-radius: 20px; margin: 25px 0; }
+        .detail-container h2 { color: #1b5e20; font-size: 1.6rem; margin: 35px 0 15px; }
+        .detail-container h3 { color: #2e7d32; margin: 25px 0 12px; }
+        .detail-container p { line-height: 1.9; color: #333; margin-bottom: 18px; font-size: 1.05rem; }
+        .detail-container ul { margin: 15px 0 25px; padding-left: 25px; }
+        .detail-container li { margin-bottom: 10px; line-height: 1.7; color: #333; }
+        .quote-block { background: #e8f5e9; border-left: 5px solid #2e7d32; padding: 25px 30px; border-radius: 0 16px 16px 0; margin: 25px 0; font-style: italic; }
+        .quote-block strong { display: block; margin-top: 10px; font-style: normal; }
+        .tags-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 30px 0; }
+        .tag-item { padding: 8px 18px; background: #e8f5e9; color: #2e7d32; border-radius: 25px; font-size: 0.9rem; font-weight: 500; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; margin: 30px 0; color: #2e7d32; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 768px) { .detail-hero h1 { font-size: 1.5rem; } .detail-container { padding: 20px 15px; } }
+    </style>
+</head>
+<body>
+    <header class="header glass">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i><span>Грушево-МИЛК</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="dropdown"><a href="farm.html">О ферме <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="farm.html">О предприятии</a></li><li><a href="production.html">Производство</a></li><li><a href="export.html">Экспорт</a></li><li><a href="quality.html">Качество</a></li></ul></li>
+                    <li><a href="milk.html">Наше молоко</a></li><li><a href="news.html">Новости</a></li><li><a href="jobs.html">Вакансии</a></li>
+                    <li class="dropdown"><a href="partners.html">Партнеры <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="partners.html">Наши партнеры</a></li><li><a href="analytics.html">Аналитика</a></li></ul></li>
+                    <li><a href="contact.html">Контакты</a></li><li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+            <div class="header-controls"><a href="admin-login.html" class="icon-btn"><i class="fas fa-user-lock"></i></a><button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button><button id="accessibilityToggle" class="icon-btn"><i class="fas fa-eye"></i></button></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="detail-hero">
+            <div class="container">
+                <p style="opacity:0.8;margin-bottom:10px;"><i class="far fa-calendar"></i> 03 марта 2025 &nbsp;|&nbsp; <span style="background:#e8f5e9;color:#2e7d32;padding:4px 12px;border-radius:15px;">Производство</span></p>
+                <h1>Установлено новое белорусское оборудование для контроля качества молока</h1>
+            </div>
+        </section>
+
+        <div class="detail-container">
+            <img src="images/46.png" alt="Оборудование" class="fade-up">
+            
+            <p>Мы обновили оборудование в нашей лаборатории контроля качества, приобретя современные анализаторы белорусского производства. Это значительный шаг в модернизации нашего производства и повышении качества выпускаемой продукции.</p>
+            
+            <h2>Что мы установили</h2>
+            <p>Новое оборудование включает в себя полный комплекс для анализа молока и молочной продукции:</p>
+            <ul>
+                <li><strong>Автоматический анализатор жирности и белка «Лактан 1-4»</strong> — позволяет за 3 минуты определить содержание жира, белка, СОМО, плотности и точки замерзания</li>
+                <li><strong>Прибор для определения соматических клеток «Соматос-М»</strong> — выявляет маститное молоко на ранних стадиях</li>
+                <li><strong>Система экспресс-анализа антибиотиков «Биолакт»</strong> — определяет наличие 4 групп антибиотиков за 5 минут</li>
+                <li><strong>Цифровая система учета результатов</strong> — автоматически формирует базу данных и отчеты</li>
+            </ul>
+            
+            <img src="images/47.png" alt="Лаборатория" class="fade-up">
+            
+            <h2>Преимущества нового оборудования</h2>
+            <p>Благодаря модернизации лаборатории мы получили значительные улучшения:</p>
+            <ul>
+                <li>Скорость анализа увеличилась в 3 раза — теперь проверка партии занимает 5-7 минут вместо 20</li>
+                <li>Точность измерений повысилась до 99,8% благодаря современным датчикам</li>
+                <li>Автоматическое ведение базы данных исключает человеческий фактор</li>
+                <li>Мгновенное выявление отклонений позволяет оперативно реагировать</li>
+                <li>Экономия реактивов на 40% за счет точного дозирования</li>
+            </ul>
+            
+            <img src="images/50.png" alt="Приборы" class="fade-up">
+            
+            <div class="quote-block">
+                "Модернизация лаборатории — это инвестиция в качество. Мы стремимся использовать лучшие технологии для контроля нашей продукции. Новое оборудование позволяет нам гарантировать безопасность и высокое качество каждой партии молока."
+                <strong>— Главный технолог предприятия</strong>
+            </div>
+            
+            <h2>Планы по дальнейшей модернизации</h2>
+            <p>До конца 2025 года планируется полное обновление лабораторного комплекса, включая:</p>
+            <ul>
+                <li>Установку оборудования для микробиологического анализа</li>
+                <li>Приобретение анализатора тяжелых металлов</li>
+                <li>Внедрение системы штрихкодирования проб</li>
+                <li>Интеграцию с единой системой управления качеством предприятия</li>
+            </ul>
+            <p>Общий бюджет программы модернизации лаборатории составляет более 500 тысяч белорусских рублей.</p>
+            
+            <div class="tags-row">
+                <span class="tag-item">оборудование</span><span class="tag-item">лаборатория</span><span class="tag-item">качество</span><span class="tag-item">модернизация</span><span class="tag-item">производство</span>
+            </div>
+            
+            <a href="news.html" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться к списку новостей</a>
+        </div>
+    </main>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Грушево-МИЛК. Все права защищены.</p></div></div></footer>
+    <div id="chatbot-container"></div>
+    <script src="js/storage.js"></script><script src="js/main.js"></script><script src="js/animations.js"></script><script src="js/chatbot.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initChatbot);</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#2e7d32">
+    <title>О ферме | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/accessibility.css" id="accessibility-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .farm-hero { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 160px 0 80px; text-align: center; }
+        .farm-hero h1 { font-size: 3rem; color: #1b5e20; font-weight: 800; }
+        .farm-section { padding: 80px 0; }
+        .farm-section.bg-light { background: #f9faf9; }
+        .section-title { font-size: 2rem; color: #1b5e20; text-align: center; margin-bottom: 50px; }
+        
+        .farm-block { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 60px; }
+        .farm-block img { width: 100%; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .farm-block h3 { font-size: 1.8rem; color: #1b5e20; margin-bottom: 20px; }
+        .farm-block p { line-height: 1.8; color: #444; font-size: 1.05rem; margin-bottom: 15px; }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .info-card { background: white; border-radius: 20px; padding: 35px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .info-card i { font-size: 3rem; color: #4caf50; margin-bottom: 20px; }
+        .info-card h3 { margin-bottom: 15px; color: #1b5e20; }
+        .big-number { font-size: 2.5rem; font-weight: 700; color: #4caf50; }
+        
+        .timeline { max-width: 800px; margin: 0 auto; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 100px; top: 0; bottom: 0; width: 2px; background: #4caf50; }
+        .tl-item { display: flex; margin-bottom: 40px; }
+        .tl-year { width: 80px; font-size: 1.5rem; font-weight: 700; color: #2e7d32; text-align: right; padding-right: 40px; }
+        .tl-content { flex: 1; background: white; padding: 24px; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        
+        @media (max-width: 768px) {
+            .farm-block { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .timeline::before { left: 20px; }
+            .tl-year { width: 50px; font-size: 1.2rem; padding-right: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header glass">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i><span>Грушево-МИЛК</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="dropdown"><a href="farm.html">О ферме <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="farm.html">О предприятии</a></li><li><a href="production.html">Производство</a></li><li><a href="export.html">Экспорт</a></li><li><a href="quality.html">Качество</a></li></ul></li>
+                    <li><a href="milk.html">Наше молоко</a></li><li><a href="news.html">Новости</a></li><li><a href="jobs.html">Вакансии</a></li>
+                    <li class="dropdown"><a href="partners.html">Партнеры <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="partners.html">Наши партнеры</a></li><li><a href="analytics.html">Аналитика</a></li></ul></li>
+                    <li><a href="contact.html">Контакты</a></li><li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+            <div class="header-controls"><a href="admin-login.html" class="icon-btn"><i class="fas fa-user-lock"></i></a><button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button><button id="accessibilityToggle" class="icon-btn"><i class="fas fa-eye"></i></button></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="farm-hero">
+            <div class="container">
+                <h1 class="fade-up">О ферме «Грушево-МИЛК»</h1>
+                <p class="fade-up delay-1">Сельскохозяйственное предприятие в Брестской области</p>
+            </div>
+        </section>
+
+        <!-- ПОКАЗАТЕЛИ -->
+        <section class="farm-section">
+            <div class="container">
+                <div class="info-grid fade-up">
+                    <div class="info-card">
+                        <i class="fas fa-cow"></i>
+                        <h3>Молочное животноводство</h3>
+                        <p>Более 2000 голов дойного стада. Средний надой — до 23 кг на корову в сутки.</p>
+                        <div style="margin-top: 20px;"><span class="big-number">23</span> кг/сутки</div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-tractor"></i>
+                        <h3>Растениеводство</h3>
+                        <p>Собственная кормовая база: кукуруза, травы, зерновые. Более 5000 га сельхозугодий.</p>
+                        <div style="margin-top: 20px;"><span class="big-number">5000+</span> гектаров</div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Инвестиции</h3>
+                        <p>В 2025-2026 годах инвестировано более 5 млн BYN в модернизацию производства.</p>
+                        <div style="margin-top: 20px;"><span class="big-number">5M+</span> BYN</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФОТО + ТЕКСТ: Наша философия -->
+        <section class="farm-section bg-light">
+            <div class="container">
+                <div class="section-title fade-up">Наша философия</div>
+                <p style="text-align: center; max-width: 700px; margin: 0 auto 50px; color: #546e7a;" class="fade-up">Мы придерживаемся традиционных методов производства молока, сочетая их с современными технологиями.</p>
+                
+                <!-- Принцип 1 -->
+                <div class="farm-block fade-up">
+                    <img src="images/4.png" alt="Натуральность">
+                    <div>
+                        <h3><i class="fas fa-leaf" style="color:#4caf50;"></i> Натуральность</h3>
+                        <p>Мы не используем гормоны роста, антибиотики и другие химические добавки. Наше молоко — это чистый природный продукт.</p>
+                    </div>
+                </div>
+                
+                <!-- Принцип 2 -->
+                <div class="farm-block fade-up">
+                    <div>
+                        <h3><i class="fas fa-heart" style="color:#4caf50;"></i> Забота о животных</h3>
+                        <p>Мы обеспечиваем нашим коровам комфортные условия содержания, свободный выпас и сбалансированное питание.</p>
+                    </div>
+                    <img src="images/6.png" alt="Забота о животных">
+                </div>
+                
+                <!-- Принцип 3 -->
+                <div class="farm-block fade-up">
+                    <img src="images/51.png" alt="Контроль качества">
+                    <div>
+                        <h3><i class="fas fa-flask" style="color:#4caf50;"></i> Контроль качества</h3>
+                        <p>Каждый этап производства строго контролируется, чтобы гарантировать безопасность и высокое качество молока.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФОТО + ТЕКСТ: Техника и поля -->
+        <section class="farm-section">
+            <div class="container">
+                <div class="farm-block fade-up">
+                    <img src="images/7.png" alt="Техника">
+                    <div>
+                        <h3>Современная техника</h3>
+                        <p>Наш автопарк включает новейшие тракторы, комбайны и кормораздатчики. Вся техника регулярно обновляется для обеспечения эффективной работы.</p>
+                    </div>
+                </div>
+                
+                <div class="farm-block fade-up" style="margin-top: 60px;">
+                    <div>
+                        <h3>Наши поля</h3>
+                        <p>Более 5000 гектаров сельхозугодий. Выращиваем кукурузу, многолетние травы, зерновые культуры для собственной кормовой базы.</p>
+                    </div>
+                    <img src="images/8.png" alt="Поля">
+                </div>
+            </div>
+        </section>
+
+        <!-- ФОТО + ТЕКСТ: Коллектив -->
+        <section class="farm-section bg-light">
+            <div class="container">
+                <div class="farm-block fade-up">
+                    <img src="images/89.png" alt="Коллектив">
+                    <div>
+                        <h3>Наш коллектив</h3>
+                        <p>Команда опытных специалистов — наша главная ценность. Агрономы, зоотехники, ветеринары, операторы — каждый вкладывает душу в общее дело.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ИСТОРИЯ -->
+        <section class="farm-section">
+            <div class="container">
+                <div class="section-title fade-up">Наша история</div>
+                <div class="timeline">
+                    <div class="tl-item fade-up"><div class="tl-year">2010</div><div class="tl-content"><h4>Основание</h4><p>Начало работы фермы с поголовьем 200 коров.</p></div></div>
+                    <div class="tl-item fade-up"><div class="tl-year">2015</div><div class="tl-content"><h4>Первый миллион</h4><p>Достигнут рубеж в 1 млн литров молока в год.</p></div></div>
+                    <div class="tl-item fade-up"><div class="tl-year">2020</div><div class="tl-content"><h4>Модернизация</h4><p>Установка доильного зала «Карусель» на 40 мест.</p></div></div>
+                    <div class="tl-item fade-up"><div class="tl-year">2025</div><div class="tl-content"><h4>Новые горизонты</h4><p>Выход на экспортные рынки. Сертификация ISO 22000.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КОЛЛЕКТИВ И ПРОИЗВОДСТВО -->
+        <section class="farm-section bg-light">
+            <div class="container">
+                <div class="farm-block fade-up">
+                    <img src="images/90.png" alt="Рабочие будни">
+                    <div>
+                        <h3>Рабочие будни</h3>
+                        <p>Ежедневно на ферме кипит работа. От дойки до отгрузки — каждый процесс отлажен и контролируется специалистами.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4>Грушево-МИЛК</h4><p>Качество с 2010 года.</p></div>
+                <div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Главная</a></li><li><a href="farm.html">О ферме</a></li></ul></div>
+                <div class="footer-col"><h4>Контакты</h4><ul><li><i class="fas fa-phone"></i> +375 (29) 222-78-45</li><li><i class="fas fa-envelope"></i> milik5@tut.by</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Грушево-МИЛК.</p></div>
+        </div>
+    </footer>
+
+    <div id="chatbot-container"></div>
+    <script src="js/storage.js"></script><script src="js/main.js"></script><script src="js/animations.js"></script><script src="js/chatbot.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initChatbot);</script>
+</body>
+</html>

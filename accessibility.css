@@ -1,0 +1,144 @@
+/* ===== ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ ===== */
+body.accessibility-mode {
+    --bg-light: #000000 !important;
+    --bg-white: #000000 !important;
+    --text-dark: #ffffff !important;
+    --text-gray: #ffffff !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    line-height: 1.8 !important;
+    letter-spacing: 0.05em !important;
+}
+
+body.accessibility-mode * {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body.accessibility-mode .glass,
+body.accessibility-mode .advantage-card,
+body.accessibility-mode .info-card,
+body.accessibility-mode .job-card,
+body.accessibility-mode .partner-card,
+body.accessibility-mode .kpi-card,
+body.accessibility-mode .chart-card,
+body.accessibility-mode .contact-item,
+body.accessibility-mode .faq-item,
+body.accessibility-mode .news-card {
+    background: #000000 !important;
+    border: 2px solid #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.accessibility-mode .btn,
+body.accessibility-mode .btn-primary,
+body.accessibility-mode .btn-outline,
+body.accessibility-mode .btn-secondary {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    text-decoration: underline !important;
+}
+
+body.accessibility-mode .btn:hover {
+    background: #333333 !important;
+}
+
+body.accessibility-mode .header {
+    background: #000000 !important;
+    border-bottom: 2px solid #ffffff !important;
+}
+
+body.accessibility-mode .hero {
+    background: #000000 !important;
+}
+
+body.accessibility-mode .hero-overlay {
+    display: none !important;
+}
+
+body.accessibility-mode .page-hero {
+    background: #000000 !important;
+    border-bottom: 2px solid #ffffff !important;
+}
+
+body.accessibility-mode .footer {
+    background: #000000 !important;
+    border-top: 2px solid #ffffff !important;
+}
+
+body.accessibility-mode a,
+body.accessibility-mode button {
+    text-decoration: underline !important;
+}
+
+body.accessibility-mode img,
+body.accessibility-mode .advantage-icon,
+body.accessibility-mode .partner-logo,
+body.accessibility-mode .equipment-icon {
+    filter: grayscale(100%) contrast(200%) !important;
+}
+
+body.accessibility-mode .hamburger span {
+    background: #ffffff !important;
+}
+
+body.accessibility-mode .chatbot-window {
+    border: 2px solid #ffffff !important;
+}
+
+body.accessibility-mode input,
+body.accessibility-mode textarea,
+body.accessibility-mode select {
+    border: 2px solid #ffffff !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.accessibility-mode input::placeholder,
+body.accessibility-mode textarea::placeholder {
+    color: #cccccc !important;
+}
+
+body.accessibility-mode .filter-btn.active {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+}
+
+body.accessibility-mode h1 { font-size: 2.8em !important; }
+body.accessibility-mode h2 { font-size: 2.2em !important; }
+body.accessibility-mode h3 { font-size: 1.8em !important; }
+body.accessibility-mode p,
+body.accessibility-mode li,
+body.accessibility-mode a,
+body.accessibility-mode button { 
+    font-size: 1.2em !important; 
+    line-height: 1.8 !important;
+}
+
+body.accessibility-mode *:focus {
+    outline: 3px solid #ffff00 !important;
+    outline-offset: 3px !important;
+}
+
+body.accessibility-mode * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+body.accessibility-mode .stat-number,
+body.accessibility-mode .big-number {
+    font-weight: 900 !important;
+}
+
+body.accessibility-mode p,
+body.accessibility-mode div {
+    margin-bottom: 1.2em !important;
+}

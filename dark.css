@@ -1,0 +1,62 @@
+/* ===== ТЕМНАЯ ТЕМА ===== */
+body.dark-theme {
+    --bg-light: #121212;
+    --bg-white: #1e1e1e;
+    --text-dark: #e0e0e0;
+    --text-gray: #a0a0a0;
+    background: #121212;
+}
+
+body.dark-theme .glass {
+    background: rgba(30, 30, 30, 0.8);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-theme .header {
+    background: rgba(18, 18, 18, 0.9);
+}
+
+body.dark-theme .logo,
+body.dark-theme .nav-list a {
+    color: #e0e0e0;
+}
+
+body.dark-theme .icon-btn {
+    color: #e0e0e0;
+}
+
+body.dark-theme .icon-btn:hover {
+    background: rgba(76, 175, 80, 0.2);
+}
+
+body.dark-theme .page-hero {
+    background: linear-gradient(135deg, #1a2e1a 0%, #1e3a1e 100%);
+}
+
+body.dark-theme .advantage-card,
+body.dark-theme .equipment-item,
+body.dark-theme .tech-card,
+body.dark-theme .faq-question {
+    background: #1e1e1e;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .contact-form input,
+body.dark-theme .contact-form textarea,
+body.dark-theme .contact-form select,
+body.dark-theme .admin-form input,
+body.dark-theme .admin-form textarea,
+body.dark-theme .admin-form select {
+    background: #2a2a2a;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+}
+
+body.dark-theme .filter-btn {
+    background: #2a2a2a;
+    color: #e0e0e0;
+}
+
+body.dark-theme .footer {
+    background: #0a1a0a;
+}   

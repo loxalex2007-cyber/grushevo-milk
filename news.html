@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#2e7d32">
+    <title>Новости | Грушево-МИЛК</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css" id="theme-style" disabled>
+    <link rel="stylesheet" href="css/accessibility.css" id="accessibility-style" disabled>
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .news-hero { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #4caf50 100%); color: white; padding: 140px 0 60px; text-align: center; }
+        .news-hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+        .news-hero p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* Главная новость */
+        .main-news-wrapper { margin-top: -40px; position: relative; z-index: 5; padding: 0 20px; }
+        .main-news-card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.15); display: grid; grid-template-columns: 1fr 1fr; max-width: 1000px; margin: 0 auto; }
+        .main-news-card img { width: 100%; height: 100%; object-fit: cover; min-height: 380px; }
+        .main-news-info { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .badge-gold { display: inline-block; padding: 6px 16px; background: linear-gradient(135deg, #ff9800, #ffb74d); color: white; border-radius: 20px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; width: fit-content; margin-bottom: 16px; }
+        .main-news-info h2 { font-size: 1.8rem; color: #1b5e20; margin-bottom: 12px; line-height: 1.3; }
+        .main-news-info p { color: #546e7a; margin-bottom: 16px; line-height: 1.6; }
+        .main-news-info .date { color: #90a4ae; font-size: 0.9rem; margin-bottom: 20px; }
+        .btn-read { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; background: #2e7d32; color: white; border-radius: 30px; text-decoration: none; font-weight: 600; transition: all 0.3s; width: fit-content; }
+        .btn-read:hover { background: #1b5e20; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(46,125,50,0.3); }
+
+        /* Карусель */
+        .carousel-section { padding: 60px 0 40px; }
+        .section-title { text-align: center; font-size: 2rem; color: #1b5e20; margin-bottom: 40px; }
+        .carousel-outer { position: relative; max-width: 1100px; margin: 0 auto; padding: 0 50px; }
+        .carousel-window { overflow: hidden; border-radius: 20px; }
+        .carousel-track { display: flex; gap: 24px; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .news-item { min-width: 340px; max-width: 340px; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); transition: all 0.3s; flex-shrink: 0; }
+        .news-item:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .news-item img { width: 100%; height: 200px; object-fit: cover; }
+        .news-item .item-body { padding: 20px; }
+        .item-badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px; }
+        .bdg-production { background: #e8f5e9; color: #2e7d32; }
+        .bdg-award { background: #fff3e0; color: #e65100; }
+        .bdg-event { background: #e3f2fd; color: #1565c0; }
+        .bdg-state { background: #f3e5f5; color: #7b1fa2; }
+        .bdg-export { background: #e0f2f1; color: #00695c; }
+        .news-item h3 { font-size: 1.05rem; color: #1b5e20; margin-bottom: 8px; line-height: 1.4; }
+        .news-item p { color: #78909c; font-size: 0.85rem; margin-bottom: 12px; }
+        .news-item .item-date { color: #b0bec5; font-size: 0.8rem; margin-bottom: 12px; }
+        .news-item .item-link { color: #2e7d32; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 4px; }
+        .news-item .item-link:hover { gap: 8px; }
+        .arr-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: white; border: none; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer; font-size: 1rem; color: #2e7d32; z-index: 10; display: flex; align-items: center; justify-content: center; }
+        .arr-btn:hover { background: #2e7d32; color: white; }
+        .arr-btn:disabled { opacity: 0.25; pointer-events: none; }
+        .arr-left { left: 0; } .arr-right { right: 0; }
+
+        /* Список всех новостей с кружочками */
+        .all-news-section { padding: 60px 0 80px; background: #f9faf9; }
+        .news-timeline { max-width: 900px; margin: 0 auto; position: relative; }
+        .news-timeline::before { content: ''; position: absolute; left: 80px; top: 0; bottom: 0; width: 2px; background: #c8e6c9; }
+        .tl-item { display: flex; gap: 0; margin-bottom: 30px; position: relative; }
+        .tl-circle { min-width: 80px; width: 80px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 5px; position: relative; z-index: 2; }
+        .tl-circle .circle { width: 50px; height: 50px; background: white; border: 3px solid #4caf50; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; color: #1b5e20; line-height: 1; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+        .tl-circle .circle .day { font-size: 1.2rem; }
+        .tl-circle .circle .month { font-size: 0.65rem; text-transform: uppercase; }
+        .tl-card { flex: 1; background: white; border-radius: 16px; padding: 20px 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.04); transition: all 0.3s; }
+        .tl-card:hover { transform: translateX(5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+        .tl-card .tl-badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 0.7rem; font-weight: 600; margin-bottom: 8px; }
+        .tl-card h3 { font-size: 1.1rem; color: #1b5e20; margin-bottom: 6px; }
+        .tl-card p { color: #78909c; font-size: 0.9rem; margin-bottom: 10px; }
+        .tl-card .tl-link { color: #2e7d32; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .main-news-card { grid-template-columns: 1fr; }
+            .main-news-card img { height: 250px; }
+            .main-news-info { padding: 25px; }
+            .main-news-info h2 { font-size: 1.4rem; }
+            .news-item { min-width: 280px; max-width: 280px; }
+            .carousel-outer { padding: 0 35px; }
+            .arr-btn { width: 36px; height: 36px; }
+            .tl-circle { min-width: 55px; width: 55px; }
+            .tl-circle .circle { width: 40px; height: 40px; }
+            .tl-circle .circle .day { font-size: 1rem; }
+            .news-timeline::before { left: 50px; }
+            .news-hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header glass">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i><span>Грушево-МИЛК</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="dropdown"><a href="farm.html">О ферме <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="farm.html">О предприятии</a></li><li><a href="production.html">Производство</a></li><li><a href="export.html">Экспорт</a></li><li><a href="quality.html">Качество</a></li></ul></li>
+                    <li><a href="milk.html">Наше молоко</a></li><li><a href="news.html">Новости</a></li><li><a href="jobs.html">Вакансии</a></li>
+                    <li class="dropdown"><a href="partners.html">Партнеры <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="partners.html">Наши партнеры</a></li><li><a href="analytics.html">Аналитика</a></li></ul></li>
+                    <li><a href="contact.html">Контакты</a></li><li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+            <div class="header-controls"><a href="admin-login.html" class="icon-btn"><i class="fas fa-user-lock"></i></a><button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button><button id="accessibilityToggle" class="icon-btn"><i class="fas fa-eye"></i></button></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="news-hero"><div class="container"><h1 class="fade-up">Новости</h1><p class="fade-up delay-1">Актуальные события «Грушево-МИЛК»</p></div></section>
+
+        <!-- ГЛАВНАЯ НОВОСТЬ -->
+        <div class="main-news-wrapper"><div class="main-news-card fade-up">
+            <img src="images/30.png" alt="Золотая медаль">
+            <div class="main-news-info"><span class="badge-gold">Главная новость</span><h2>Ферма Грушево получила золотую медаль на международной выставке</h2><p>Наша ферма удостоена высшей награды на выставке "Молоко-2025".</p><div class="date"><i class="far fa-calendar"></i> 15 апреля 2025</div><a href="news-detail-1.html" class="btn-read">Читать полностью <i class="fas fa-arrow-right"></i></a></div>
+        </div></div>
+
+        <!-- КАРУСЕЛЬ -->
+        <section class="carousel-section"><div class="container"><h2 class="section-title fade-up">Последние новости</h2></div>
+            <div class="carousel-outer fade-up">
+                <button class="arr-btn arr-left" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-window"><div class="carousel-track" id="carouselTrack">
+                    <div class="news-item"><img src="images/46.png" alt=""><div class="item-body"><span class="item-badge bdg-production">Производство</span><h3>Новое оборудование для контроля качества</h3><p>Установлены современные анализаторы.</p><div class="item-date"><i class="far fa-calendar"></i> 03 марта 2025</div><a href="news-detail-2.html" class="item-link">Читать полностью <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="news-item"><img src="images/71eco.png" alt=""><div class="item-body"><span class="item-badge bdg-award">Награды</span><h3>Экологический сертификат</h3><p>Ферма успешно прошла сертификацию.</p><div class="item-date"><i class="far fa-calendar"></i> 10 декабря 2024</div><a href="news-detail-3.html" class="item-link">Читать полностью <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="news-item"><img src="images/35.png" alt=""><div class="item-body"><span class="item-badge bdg-event">События</span><h3>Участие в международных форумах</h3><p>Планируем активно участвовать в 2025 году.</p><div class="item-date"><i class="far fa-calendar"></i> 20 февраля 2025</div><a href="news-detail-4.html" class="item-link">Читать полностью <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="news-item"><img src="images/36.png" alt=""><div class="item-body"><span class="item-badge bdg-event">События</span><h3>Строительство коровника на 500 голов</h3><p>Приступили к строительству нового комплекса.</p><div class="item-date"><i class="far fa-calendar"></i> 12 февраля 2025</div><a href="news-detail-5.html" class="item-link">Читать полностью <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="news-item"><img src="images/75.png" alt=""><div class="item-body"><span class="item-badge bdg-export">Экспорт</span><h3>Участие в выставке «Белагро-2025»</h3><p>С 3 по 7 июня в Минске пройдет выставка.</p><div class="item-date"><i class="far fa-calendar"></i> 05 февраля 2025</div><a href="news-detail-7.html" class="item-link">Читать полностью <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="news-item"><img src="images/109.png" alt=""><div class="item-body"><span class="item-badge bdg-production">Производство</span><h3>Расширение стада: 200 новых коров</h3><p>Прибыли коровы голштинской породы.</p><div class="item-date"><i class="far fa-calendar"></i> 18 января 2025</div><a href="news-detail-8.html" class="item-link">Читать полностью <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="news-item"><img src="images/3.png" alt=""><div class="item-body"><span class="item-badge bdg-state">Государство</span><h3>2025 год — Год благоустройства</h3><p>Указ Президента об объявлении Года благоустройства.</p><div class="item-date"><i class="far fa-calendar"></i> 2025 год</div><a href="news-detail-6.html" class="item-link">Читать полностью <i class="fas fa-arrow-right"></i></a></div></div>
+                </div></div>
+                <button class="arr-btn arr-right" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- ВСЕ НОВОСТИ С КРУЖОЧКАМИ -->
+        <section class="all-news-section">
+            <div class="container">
+                <h2 class="section-title fade-up">Все новости</h2>
+                <div class="news-timeline">
+                    
+                    <div class="tl-item fade-up">
+                        <div class="tl-circle"><div class="circle"><span class="day">15</span><span class="month">Апр</span></div></div>
+                        <div class="tl-card"><span class="tl-badge bdg-award">Награды</span><h3>Золотая медаль на выставке «Молоко-2025»</h3><p>Ферма получила высшую награду за качество цельного молока.</p><a href="news-detail-1.html" class="tl-link">Читать полностью →</a></div>
+                    </div>
+                    
+                    <div class="tl-item fade-up">
+                        <div class="tl-circle"><div class="circle"><span class="day">03</span><span class="month">Мар</span></div></div>
+                        <div class="tl-card"><span class="tl-badge bdg-production">Производство</span><h3>Новое оборудование для контроля качества</h3><p>Установлены современные анализаторы белорусского производства.</p><a href="news-detail-2.html" class="tl-link">Читать полностью →</a></div>
+                    </div>
+                    
+                    <div class="tl-item fade-up">
+                        <div class="tl-circle"><div class="circle"><span class="day">20</span><span class="month">Фев</span></div></div>
+                        <div class="tl-card"><span class="tl-badge bdg-event">События</span><h3>Участие в международных аграрных форумах</h3><p>Ферма планирует активно участвовать в выставках и форумах.</p><a href="news-detail-4.html" class="tl-link">Читать полностью →</a></div>
+                    </div>
+                    
+                    <div class="tl-item fade-up">
+                        <div class="tl-circle"><div class="circle"><span class="day">12</span><span class="month">Фев</span></div></div>
+                        <div class="tl-card"><span class="tl-badge bdg-event">События</span><h3>Строительство коровника на 500 голов</h3><p>Приступили к строительству нового комплекса для дойного стада.</p><a href="news-detail-5.html" class="tl-link">Читать полностью →</a></div>
+                    </div>
+                    
+                    <div class="tl-item fade-up">
+                        <div class="tl-circle"><div class="circle"><span class="day">05</span><span class="month">Фев</span></div></div>
+                        <div class="tl-card"><span class="tl-badge bdg-export">Экспорт</span><h3>Участие в выставке «Белагро-2025»</h3><p>С 3 по 7 июня в Минске пройдет 35-я Международная выставка.</p><a href="news-detail-7.html" class="tl-link">Читать полностью →</a></div>
+                    </div>
+                    
+                    <div class="tl-item fade-up">
+                        <div class="tl-circle"><div class="circle"><span class="day">18</span><span class="month">Янв</span></div></div>
+                        <div class="tl-card"><span class="tl-badge bdg-production">Производство</span><h3>Расширение стада: 200 новых коров</h3><p>Прибыли коровы голштинской породы для увеличения надоев.</p><a href="news-detail-8.html" class="tl-link">Читать полностью →</a></div>
+                    </div>
+                    
+                    <div class="tl-item fade-up">
+                        <div class="tl-circle"><div class="circle"><span class="day">10</span><span class="month">Дек</span></div></div>
+                        <div class="tl-card"><span class="tl-badge bdg-award">Награды</span><h3>Экологический сертификат Республики Беларусь</h3><p>Ферма успешно прошла экологическую сертификацию.</p><a href="news-detail-3.html" class="tl-link">Читать полностью →</a></div>
+                    </div>
+                    
+                    <div class="tl-item fade-up">
+                        <div class="tl-circle"><div class="circle"><span class="day">25</span><span class="month">Ноя</span></div></div>
+                        <div class="tl-card"><span class="tl-badge bdg-state">Государство</span><h3>2025 год — Год благоустройства</h3><p>Президент Беларуси подписал Указ об объявлении Года благоустройства.</p><a href="news-detail-6.html" class="tl-link">Читать полностью →</a></div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-col"><h4>Грушево-МИЛК</h4><p>Качество с 2010 года.</p></div><div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Главная</a></li><li><a href="farm.html">О ферме</a></li><li><a href="milk.html">Наше молоко</a></li></ul></div><div class="footer-col"><h4>Контакты</h4><ul><li><i class="fas fa-phone"></i> +375 (29) 222-78-45</li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Грушево-МИЛК.</p></div></div></footer>
+    <div id="chatbot-container"></div>
+    <script src="js/storage.js"></script><script src="js/main.js"></script><script src="js/animations.js"></script><script src="js/chatbot.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initChatbot();
+            const track = document.getElementById('carouselTrack');
+            const prev = document.getElementById('prevBtn');
+            const next = document.getElementById('nextBtn');
+            if (!track) return;
+            const items = track.querySelectorAll('.news-item');
+            const itemWidth = items[0].offsetWidth + 24;
+            let pos = 0, maxPos = 0;
+            function update() {
+                const visible = Math.floor(track.parentElement.offsetWidth / itemWidth);
+                maxPos = Math.max(0, (items.length - visible) * itemWidth);
+                pos = Math.min(pos, maxPos);
+                track.style.transform = `translateX(-${pos}px)`;
+                prev.disabled = pos <= 0;
+                next.disabled = pos >= maxPos;
+            }
+            prev.onclick = () => { pos = Math.max(0, pos - itemWidth); track.style.transform = `translateX(-${pos}px)`; update(); };
+            next.onclick = () => { pos = Math.min(maxPos, pos + itemWidth); track.style.transform = `translateX(-${pos}px)`; update(); };
+            let startX = 0;
+            track.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+            track.addEventListener('touchend', e => { const d = startX - e.changedTouches[0].clientX; if (Math.abs(d) > 40) d > 0 ? next.click() : prev.click(); });
+            update();
+            window.addEventListener('resize', update);
+        });
+    </script>
+</body>
+</html>
